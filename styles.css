@@ -1,0 +1,292 @@
+/* Grid Card View Styles */
+
+:root {
+	--card-width: 300px;
+	--card-height: 200px;
+	--card-gap: 16px;
+	--card-border-radius: 8px;
+	--card-padding: 16px;
+}
+
+/* Main container */
+.grid-card-view-container {
+	width: 100%;
+	height: 100%;
+	padding: var(--card-gap);
+	overflow: auto;
+}
+
+/* Cards grid container */
+.grid-card-view-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(var(--card-width), 1fr));
+	gap: var(--card-gap);
+	width: 100%;
+}
+
+/* Individual card */
+.grid-card {
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--card-border-radius);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	height: var(--card-height);
+	transition: box-shadow 0.2s ease, transform 0.2s ease;
+	position: relative;
+}
+
+.grid-card:hover {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	transform: translateY(-2px);
+	border-color: var(--interactive-accent);
+}
+
+/* Card header */
+.grid-card-header {
+	padding: 12px var(--card-padding);
+	background: var(--background-secondary);
+	border-bottom: 1px solid var(--background-modifier-border);
+	flex-shrink: 0;
+}
+
+.grid-card-title {
+	font-weight: 600;
+	font-size: 1.1em;
+	color: var(--text-normal);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.grid-card-title a {
+	color: var(--text-normal);
+	text-decoration: none;
+}
+
+.grid-card-title a:hover {
+	color: var(--interactive-accent);
+}
+
+/* Card body with scrollable content */
+.grid-card-body {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+	position: relative;
+}
+
+.grid-card-content {
+	padding: var(--card-padding);
+}
+
+/* Grid layout for properties */
+.grid-card-content-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	gap: 12px;
+	column-gap: 16px;
+}
+
+/* Property display */
+.grid-card-property {
+	margin-bottom: 12px;
+}
+
+.grid-card-property:last-child {
+	margin-bottom: 0;
+}
+
+/* Remove bottom margin when in grid layout (gap handles spacing) */
+.grid-card-content-grid .grid-card-property {
+	margin-bottom: 0;
+}
+
+.grid-card-property-label {
+	font-size: 0.85em;
+	color: var(--text-muted);
+	font-weight: 500;
+	margin-bottom: 4px;
+}
+
+.grid-card-property-value {
+	color: var(--text-normal);
+	font-size: 0.95em;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+.grid-card-property-value-empty {
+	color: var(--text-faint);
+	font-style: italic;
+}
+
+/* Editable values */
+.grid-card-editable-value {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	position: relative;
+}
+
+.grid-card-value-display {
+	flex: 1;
+	min-width: 0;
+}
+
+.grid-card-edit-btn {
+	flex-shrink: 0;
+	padding: 4px;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	color: var(--text-muted);
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.grid-card-property:hover .grid-card-edit-btn {
+	opacity: 1;
+}
+
+.grid-card-edit-btn:hover {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+.grid-card-edit-btn svg {
+	width: 14px;
+	height: 14px;
+}
+
+.grid-card-value-editor {
+	width: 100%;
+	padding: 8px;
+	background: var(--background-primary);
+	border: 1px solid var(--interactive-accent);
+	border-radius: 4px;
+}
+
+/* Card actions */
+.grid-card-actions {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: flex;
+	gap: 4px;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.grid-card:hover .grid-card-actions {
+	opacity: 1;
+}
+
+.grid-card-action-btn {
+	padding: 6px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	cursor: pointer;
+	color: var(--text-muted);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 0.2s ease, color 0.2s ease;
+}
+
+.grid-card-action-btn:hover {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-color: var(--interactive-accent);
+}
+
+.grid-card-action-btn svg {
+	width: 14px;
+	height: 14px;
+}
+
+/* Scrollbar styling */
+.grid-card-body::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+.grid-card-body::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.grid-card-body::-webkit-scrollbar-thumb {
+	background: var(--background-modifier-border);
+	border-radius: 3px;
+}
+
+.grid-card-body::-webkit-scrollbar-thumb:hover {
+	background: var(--text-muted);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+	.grid-card-view-cards {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Dark mode adjustments */
+.theme-dark .grid-card {
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.theme-dark .grid-card:hover {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Checkbox styling in cards */
+.grid-card-property-value input[type="checkbox"] {
+	cursor: pointer;
+	width: 18px;
+	height: 18px;
+}
+
+/* Tag styling in cards */
+.grid-card-property-value .tag {
+	display: inline-block;
+	padding: 2px 8px;
+	background: var(--background-modifier-border);
+	border-radius: 12px;
+	font-size: 0.85em;
+	margin-right: 4px;
+	margin-bottom: 4px;
+}
+
+/* List styling in cards */
+.grid-card-property-value ul,
+.grid-card-property-value ol {
+	margin: 0;
+	padding-left: 20px;
+}
+
+.grid-card-property-value li {
+	margin-bottom: 4px;
+}
+
+/* Loading state */
+.grid-card-view-container.is-loading {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+/* Empty state */
+.grid-card-view-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	color: var(--text-muted);
+	font-size: 1.1em;
+}

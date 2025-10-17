@@ -1,0 +1,10 @@
+{
+  "id": "grid-card-view",
+  "name": "Grid Card View",
+  "version": "1.0.0",
+  "minAppVersion": "1.7.0",
+  "description": "A customizable grid card view for Obsidian Bases with adjustable card sizes and flexible property layouts",
+  "author": "Maren Afflerbach",
+  "authorUrl": "https://github.com/mafflerbach",
+  "isDesktopOnly": false
+}
